@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navneet Dwivedi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root {
+  --pink: #e8007d;
+  --lime: #c8f5a0;
+  --cream: #f5e6c8;
+  --dark: #111111;
+  --slate: #414b57;
+  --grain-opacity: 0.55;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── GRAIN OVERLAY ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 250px 250px;
+  filter: contrast(170%) brightness(1000%);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 1.8rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
+}
+
+.nav-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 3px;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  transition: opacity 0.2s;
+  font-weight: 500;
+}
+
+.nav-links a:hover { opacity: 1; }
+
+/* ── SECTIONS ── */
+section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ── GRADIENT BG ── */
+.bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--cream) 100%);
+  transition: background 0.8s ease;
+}
+
+#hero .bg-gradient { background: linear-gradient(160deg, var(--pink) 0%, var(--cream) 55%, #fff 100%); }
+#about .bg-gradient { background: linear-gradient(140deg, var(--lime) 0%, var(--cream) 60%, #ffd6f0 100%); }
+#projects .bg-gradient { background: linear-gradient(155deg, var(--dark) 0%, #1a0a12 50%, var(--dark) 100%); }
+#skills .bg-gradient { background: linear-gradient(145deg, var(--lime) 0%, #e8f5c0 50%, var(--cream) 100%); }
+#contact .bg-gradient { background: linear-gradient(160deg, var(--dark) 0%, #1a0a12 100%); }
+
+/* ── HERO ── */
+#hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 2.5rem 3.5rem;
+  min-height: 100vh;
+}
+
+.hero-inner { position: relative; z-index: 2; }
+
+.hero-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5.5rem, 17vw, 15rem);
+  line-height: 0.88;
+  letter-spacing: -3px;
+  color: #fff;
+  mix-blend-mode: multiply;
+}
+
+.hero-big .pink { color: var(--pink); mix-blend-mode: normal; }
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.8;
+  max-width: 400px;
+  color: #111;
+  font-weight: 500;
+}
+
+.hero-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.hero-links a {
+  color: #111;
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1.5px solid #111;
+  padding-bottom: 2px;
+  transition: opacity 0.2s;
+}
+
+.hero-links a:hover { opacity: 0.6; }
+
+/* ── ABOUT ── */
+#about {
+  display: flex;
+  align-items: center;
+  padding: 8rem 2.5rem;
+}
+
+.about-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.5;
+  margin-bottom: 2rem;
+  color: #111;
+}
+
+.about-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -2px;
+  color: #111;
+  margin-bottom: 2.5rem;
+}
+
+.about-big em {
+  font-style: normal;
+  color: var(--pink);
+}
+
+.about-sub {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #333;
+  max-width: 580px;
+}
+
+/* ── PROJECTS ── */
+#projects {
+  padding: 7rem 2.5rem;
+}
+
+#projects .section-label {
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 3rem;
+}
+
+.project-list { position: relative; z-index: 2; }
+
+.project-item {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding: 2.2rem 0;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  transition: padding-left 0.3s ease;
+  text-decoration: none;
+}
+
+.project-item:last-child { border-bottom: 1px solid rgba(255,255,255,0.12); }
+
+.project-item:hover { padding-left: 1.2rem; }
+
+.project-item:hover .project-name { color: var(--pink); }
+.project-item:hover .arrow { opacity: 1; color: var(--pink); transform: translateX(4px); }
+
+.project-num {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 1px;
+}
+
+.project-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 6.5vw, 5.5rem);
+  letter-spacing: -1px;
+  color: #fff;
+  line-height: 1;
+  transition: color 0.3s;
+}
+
+.project-meta {
+  text-align: right;
+}
+
+.project-tech {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 260px;
+  line-height: 1.5;
+}
+
+.arrow {
+  font-size: 1.4rem;
+  opacity: 0.25;
+  transition: opacity 0.3s, color 0.3s, transform 0.3s;
+  color: #fff;
+}
+
+/* ── SKILLS ── */
+#skills {
+  padding: 8rem 2.5rem;
+}
+
+#skills .section-label { color: #111; }
+
+.skills-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: #111;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 2;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.skill-cat {
+  border-top: 2.5px solid #111;
+  padding-top: 1rem;
+}
+
+.skill-cat-label {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #111;
+  opacity: 0.55;
+  margin-bottom: 0.8rem;
+}
+
+.skill-cat-items {
+  font-size: 0.95rem;
+  line-height: 2;
+  color: #333;
+  font-weight: 500;
+}
+
+/* ── CONTACT ── */
+#contact {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 7rem 2.5rem;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.4;
+  color: #fff;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-big {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -3px;
+  color: #fff;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-big .pink { color: var(--pink); }
+
+.contact-links {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  padding-bottom: 3px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.contact-links a:hover {
+  color: var(--pink);
+  border-color: var(--pink);
+}
+
+.footer-sig {
+  position: absolute;
+  bottom: 2rem;
+  left: 2.5rem;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  opacity: 0.18;
+  color: #fff;
+}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── CURSOR ── */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--pink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: difference;
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  nav { padding: 1.2rem 1.5rem; }
+  #hero, #about, #projects, #skills, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .project-item { grid-template-columns: 2rem 1fr; }
+  .project-meta { display: none; }
+  .hero-desc { max-width: 100%; }
+}
+
+/* ── PAGE LOAD ── */
+.page-load {
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease 0.3s;
+}
+
+.page-load.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.load-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  letter-spacing: 6px;
+  color: var(--pink);
+  animation: pulse 0.8s ease infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.3; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- grain -->
+<div class="grain"></div>
+
+<!-- page load -->
+<div class="page-load" id="loader">
+  <div class="load-name">NAVNEET</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-name">NAVNEET</a>
+  <div class="nav-links">
+    <a href="#about">&gt;_ about</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#contact">contact</a>
+    <a href="https://github.com/kumi369" target="_blank">github</a>
+    <a href="mailto:navdwivedi369@gmail.com">resume</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="bg-gradient"></div>
+  <div class="hero-inner">
+    <div class="hero-big reveal">
+      HI.<br>
+      I'M<br>
+      <span class="pink">NAV-</span><br>
+      NEET.
+    </div>
+    <div class="hero-bottom reveal" style="transition-delay:0.2s">
+      <p class="hero-desc">
+        i build intelligent systems.<br>
+        from AI image upscaling to security threat detection —<br>
+        i like solving real problems with code.
+      </p>
+      <div class="hero-links">
+        <a href="https://github.com/kumi369" target="_blank">github ↗</a>
+        <a href="https://linkedin.com/in/navneetdwivediiii" target="_blank">linkedin ↗</a>
+        <a href="mailto:navdwivedi369@gmail.com">email ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about">
+  <div class="bg-gradient"></div>
+  <div class="about-inner">
+    <p class="section-label reveal">about me</p>
+    <div class="about-big reveal" style="transition-delay:0.1s">
+      MCA IN <em>AI &amp;</em><br>
+      <em>DATA SCIENCE.</em><br>
+      DEHRADUN.
+    </div>
+    <p class="about-sub reveal" style="transition-delay:0.2s">
+      pursuing my masters at graphic era hill university.
+      most of my portfolio is split across ml projects and data systems.
+      i like building things that actually do something — pipelines, security tools,
+      graph engines, image models. graduating may 2027.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects">
+  <div class="bg-gradient"></div>
+  <p class="section-label reveal" style="position:relative;z-index:2;">selected work</p>
+  <div class="project-list">
+
+    <a class="project-item reveal" href="https://github.com/kumi369" target="_blank">
+      <span class="project-num">01</span>
+      <span class="project-name">PIXELBOOST</span>
+      <div class="project-meta">
+        <div class="project-tech">Python · OpenCV · Real-ESRGAN · Streamlit</div>
+        <div class="project-desc">AI image upscaling for low-resolution enhancement and visual comparison.</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="project-item reveal" href="https://github.com/kumi369/kavach" target="_blank" style="transition-delay:0.05s">
+      <span class="project-num">02</span>
+      <span class="project-name">KAVACH</span>
+      <div class="project-meta">
+        <div class="project-tech">Next.js · React · TypeScript · Tailwind · Python</div>
+        <div class="project-desc">Security investigation system — risk scoring and multi-format telemetry analysis.</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="project-item reveal" href="https://github.com/kumi369" target="_blank" style="transition-delay:0.1s">
+      <span class="project-num">03</span>
+      <span class="project-name">NADI</span>
+      <div class="project-meta">
+        <div class="project-tech">Python · FastAPI · Streamlit · SQLite · scikit-learn</div>
+        <div class="project-desc">Debt tracking platform with risk scoring and interactive credit insights.</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="project-item reveal" href="https://github.com/kumi369" target="_blank" style="transition-delay:0.15s">
+      <span class="project-num">04</span>
+      <span class="project-name">VAYU</span>
+      <div class="project-meta">
+        <div class="project-tech">Python · NetworkX · FastAPI · Streamlit</div>
+        <div class="project-desc">Intelligent graph analysis and route optimization — Dijkstra's with real-time viz.</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+    <a class="project-item reveal" href="https://github.com/kumi369" target="_blank" style="transition-delay:0.2s">
+      <span class="project-num">05</span>
+      <span class="project-name">8086 EMU</span>
+      <div class="project-meta">
+        <div class="project-tech">Python · PyQt5 · Regex · Assembler</div>
+        <div class="project-desc">8086 emulator — assembler parsing and CPU execution for instruction simulation.</div>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills">
+  <div class="bg-gradient"></div>
+  <p class="section-label reveal">technologies</p>
+  <div class="skills-title reveal" style="transition-delay:0.1s">
+    WHAT I<br>WORK WITH.
+  </div>
+  <div class="skills-grid">
+    <div class="skill-cat reveal">
+      <div class="skill-cat-label">Languages</div>
+      <div class="skill-cat-items">Python<br>SQL</div>
+    </div>
+    <div class="skill-cat reveal" style="transition-delay:0.05s">
+      <div class="skill-cat-label">ML / AI</div>
+      <div class="skill-cat-items">TensorFlow<br>PyTorch<br>scikit-learn<br>Keras</div>
+    </div>
+    <div class="skill-cat reveal" style="transition-delay:0.1s">
+      <div class="skill-cat-label">Data Science</div>
+      <div class="skill-cat-items">Pandas<br>NumPy<br>Matplotlib<br>Seaborn<br>Plotly</div>
+    </div>
+    <div class="skill-cat reveal" style="transition-delay:0.15s">
+      <div class="skill-cat-label">Computer Vision</div>
+      <div class="skill-cat-items">OpenCV<br>Pillow</div>
+    </div>
+    <div class="skill-cat reveal" style="transition-delay:0.2s">
+      <div class="skill-cat-label">NLP</div>
+      <div class="skill-cat-items">NLTK<br>spaCy<br>Transformers</div>
+    </div>
+    <div class="skill-cat reveal" style="transition-delay:0.25s">
+      <div class="skill-cat-label">Web / Deploy</div>
+      <div class="skill-cat-items">FastAPI<br>Flask<br>Streamlit<br>Django<br>Docker<br>AWS</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="bg-gradient"></div>
+  <p class="contact-label reveal">get in touch</p>
+  <div class="contact-big reveal" style="transition-delay:0.1s">
+    LET'S<br>
+    <span class="pink">BUILD</span><br>
+    SOMETHING.
+  </div>
+  <div class="contact-links reveal" style="transition-delay:0.2s">
+    <a href="mailto:navdwivedi369@gmail.com">navdwivedi369@gmail.com</a>
+    <a href="https://linkedin.com/in/navneetdwivediiii" target="_blank">linkedin</a>
+    <a href="https://github.com/kumi369" target="_blank">github</a>
+  </div>
+  <div class="footer-sig">NAVNEET DWIVEDI · 2025 · DEHRADUN</div>
+</section>
+
+<script>
+// Page loader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('done');
+    // trigger hero reveals
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 900);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Custom cursor
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '28px';
+    cursor.style.height = '28px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+  });
+});
+
+// Scramble effect on project names hover
+const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+document.querySelectorAll('.project-name').forEach(el => {
+  const original = el.textContent;
+  el.addEventListener('mouseenter', () => {
+    let iter = 0;
+    const interval = setInterval(() => {
+      el.textContent = original.split('').map((ch, i) => {
+        if (ch === ' ') return ' ';
+        if (i < iter) return original[i];
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      if (iter >= original.length) clearInterval(interval);
+      iter += original.length / 12;
+    }, 25);
+  });
+  el.addEventListener('mouseleave', () => { el.textContent = original; });
+});
+</script>
+</body>
+</html>
